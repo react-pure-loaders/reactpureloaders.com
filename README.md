@@ -13,3 +13,7 @@ Website for the React Pure Loaders package.
 ## Test
 
 `npm test`
+
+## AI usage
+
+See [AI_USAGE.md](AI_USAGE.md).
