@@ -1,15 +1,25 @@
-# React Pure Loaders
+# react-pure-loaders.js.org
 
-Website for the React Pure Loaders package.
+The website for [react-pure-loaders](https://github.com/react-pure-loaders/react-pure-loaders): a static
+Next.js site hosted on GitHub Pages.
 
-## Build
+## Development
 
-`npm build`
+Node.js and pnpm versions are pinned in `mise.toml`.
 
-## Start
+```sh
+mise install
+pnpm install
+pnpm dev
+```
 
-`npm start`
+`pnpm check`, `pnpm typecheck`, `pnpm test` and `pnpm build` all run on pull requests.
 
-## Test
+## Deployment
 
-`npm test`
+Every push to `master` builds the site and publishes it to GitHub Pages
+(`.github/workflows/pages.yml`).
+
+The custom domain is set under **Settings > Pages**, not with a `CNAME` file, and is registered in
+[js-org/js.org](https://github.com/js-org/js.org/blob/master/cnames_active.js). After changing the custom
+domain, run the workflow again: the base path of every link depends on it.

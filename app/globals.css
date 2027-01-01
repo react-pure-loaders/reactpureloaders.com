@@ -1,0 +1,338 @@
+:root {
+  --navy: #04379c;
+  --magenta: #cf007f;
+  --ink: #050f33;
+  --muted: #47507a;
+  --code: #eef2fc;
+  --gutter: clamp(1rem, 4vw, 3.5rem);
+  --mono: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #fff;
+  color: var(--ink);
+  font:
+    400 1.0625rem / 1.55 var(--font-encode),
+    sans-serif;
+}
+
+a {
+  color: var(--navy);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--magenta);
+}
+
+:focus-visible {
+  outline: 3px solid var(--magenta);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+.brand {
+  color: var(--navy);
+  font-stretch: 125%;
+  line-height: 1.15;
+}
+
+h1 {
+  margin: 0;
+  max-width: 15ch;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+p {
+  margin: 0 0 1rem;
+  max-width: 60ch;
+}
+
+pre {
+  margin: 0 0 1rem;
+  padding: 0.875rem 1rem;
+  background: var(--code);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+code {
+  font-family: var(--mono);
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 1.25rem var(--gutter);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  font-weight: 700;
+}
+
+nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.intro {
+  display: grid;
+  gap: 1rem 3rem;
+  align-items: end;
+  padding: clamp(1.5rem, 5vw, 4rem) var(--gutter) clamp(1.5rem, 4vw, 3rem);
+}
+
+.intro p {
+  margin: 0;
+  max-width: 44ch;
+  color: var(--muted);
+}
+
+/* Gallery */
+
+.wall {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wall li {
+  display: grid;
+}
+
+.wall button {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-width: 0;
+  height: 11.5rem;
+  padding: 0.75rem;
+  border: 0;
+  border-radius: 0;
+  font:
+    600 0.8125rem / 1.3 var(--font-encode),
+    sans-serif;
+  text-align: left;
+  cursor: pointer;
+}
+
+.wall button:hover {
+  box-shadow: inset 0 0 0 3px rgb(255 255 255 / 55%);
+}
+
+.wall button[aria-pressed="true"] {
+  box-shadow:
+    inset 0 0 0 4px #fff,
+    inset 0 0 0 7px var(--ink);
+}
+
+.wall button:focus-visible {
+  position: relative;
+  outline: 4px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.preview,
+.stage {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.stage {
+  height: 12rem;
+}
+
+.detail-body {
+  padding: 1.25rem var(--gutter);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.controls label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.controls input {
+  width: 2.75rem;
+  height: 2.5rem;
+  padding: 0.125rem;
+  border: 1px solid var(--muted);
+  background: #fff;
+  cursor: pointer;
+}
+
+.button {
+  min-height: 2.5rem;
+  padding: 0 1.125rem;
+  border: 0;
+  border-radius: 0.25rem;
+  background: var(--navy);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--magenta);
+}
+
+.link {
+  min-height: 2.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--navy);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+[data-paused="true"] * {
+  /* biome-ignore lint/complexity/noImportantStyles: must beat the loaders' own animation shorthand */
+  animation-play-state: paused !important;
+}
+
+/* 32 tiles divide evenly into 2, 4 and 8 columns, so the last row is always full. */
+@media (min-width: 40rem) {
+  .wall {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 110rem) {
+  .wall {
+    grid-template-columns: repeat(8, 1fr);
+  }
+}
+
+/* Reference */
+
+.docs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 32rem), 1fr));
+  gap: 2.5rem 4rem;
+  padding: clamp(2.5rem, 6vw, 5rem) var(--gutter);
+}
+
+.docs section {
+  min-width: 0;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+}
+
+dd {
+  margin: 0;
+}
+
+footer {
+  padding: 1.5rem var(--gutter) 2.5rem;
+  color: var(--muted);
+}
+
+.not-found {
+  padding: 20vh var(--gutter);
+}
+
+.not-found h1 {
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 60rem) {
+  .intro {
+    grid-template-columns: auto 1fr;
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: 26rem 1fr;
+    align-items: start;
+  }
+
+  .detail {
+    position: sticky;
+    top: 0;
+  }
+
+  .stage {
+    height: 20rem;
+  }
+}
+
+/* On small screens the chosen loader stays in view while you browse. */
+@media (max-width: 59.99rem) {
+  .gallery {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .detail {
+    position: sticky;
+    bottom: 0;
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    background: #fff;
+    box-shadow: 0 -2px 0 var(--ink);
+  }
+
+  .stage {
+    height: auto;
+  }
+
+  .detail-body {
+    min-width: 0;
+    padding: 0.75rem 1rem;
+  }
+
+  .detail-body h2 {
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+  }
+
+  .detail-body pre {
+    margin-bottom: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.75rem;
+  }
+}
