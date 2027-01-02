@@ -1,6 +1,6 @@
 'use client';
 
-import { Fragment, memo, useEffect, useState, useSyncExternalStore } from 'react';
+import { Fragment, useEffect, useState, useSyncExternalStore } from 'react';
 import * as loaders from 'react-pure-loaders';
 import { contrasting, spectrum } from './palette';
 import { usage } from './release';
@@ -9,14 +9,6 @@ type LoaderName = keyof typeof loaders;
 
 const NAMES = Object.keys(loaders) as LoaderName[];
 const TILES = NAMES.map((name, index) => ({ name, ...spectrum(index, NAMES.length) }));
-
-const subscribe = () => () => {};
-const useHydrated = () =>
-  useSyncExternalStore(
-    subscribe,
-    () => true,
-    () => false,
-  );
 
 const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
 const subscribeToMotion = (onChange: () => void) => {
@@ -32,28 +24,20 @@ const useReducedMotion = () =>
   );
 
 /**
- * Some loaders are invisible in their first frame, so one that appears while paused, as they all do
- * with reduced motion, skips ahead to a frame worth showing.
+ * Some loaders are invisible in their first frame, so one chosen while the gallery is paused skips
+ * ahead to a frame worth showing.
  */
 const showStillFrame = (element: HTMLElement | null) => {
   if (!element?.closest('[data-paused="true"]')) return;
   for (const animation of element.getAnimations({ subtree: true })) animation.currentTime = 300;
 };
 
-/**
- * react-pure-loaders 3.x picks random timings while rendering, which breaks hydration and restarts
- * the animation on every re-render. Rendering in the browser only, memoized, avoids both.
- * Fixed in 4.0.0, where this wrapper can go.
- */
-const Loader = memo(function Loader({ name, color }: { name: LoaderName; color: string }) {
+/** Hidden from assistive technology: these are samples, so nothing on the page is really loading. */
+function Loader({ name, color }: { name: LoaderName; color: string }) {
   // biome-ignore lint/performance/noDynamicNamespaceImportAccess: this page shows every loader
   const Component = loaders[name];
-  return useHydrated() ? (
-    <span className="loader" ref={showStillFrame}>
-      <Component loading color={color} />
-    </span>
-  ) : null;
-});
+  return <Component ref={showStillFrame} color={color} aria-hidden />;
+}
 
 function CopyButton({ text }: { text: string }) {
   const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle');

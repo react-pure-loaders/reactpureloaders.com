@@ -38,6 +38,10 @@ export default function Home() {
               <code>{INSTALL}</code>
             </pre>
             <p>{INSTALL_NOTE}</p>
+            <p>
+              Upgrading from version 3? Read the{' '}
+              <a href={`${REPOSITORY}/blob/master/MIGRATION.md`}>migration guide</a>.
+            </p>
           </section>
 
           <section>
@@ -56,7 +60,11 @@ function Example() {
 
           <section>
             <h2>Props</h2>
-            <p>Every loader takes the same two.</p>
+            <p>
+              Every loader takes these two, plus any attribute of a <code>div</code>, such as{' '}
+              <code>className</code>. Screen readers announce “Loading” unless you set your own{' '}
+              <code>aria-label</code>.
+            </p>
             <dl>
               <dt>
                 <code>loading</code>

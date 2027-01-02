@@ -1,23 +1,18 @@
 /**
  * Everything on the site that depends on the published react-pure-loaders version, apart from the
  * dependencies in package.json.
- *
- * 3.0.1 needs Emotion 10, renders nothing unless `loading` is passed, and is white by default.
  */
-export const EMOTION = '@emotion/core@10';
-
-export const INSTALL = `npm install react-pure-loaders ${EMOTION}`;
+export const INSTALL = 'npm install react-pure-loaders @emotion/react';
 
 export const INSTALL_NOTE =
-  'Styles come from Emotion, which your project has to provide. Use version 10: with any other, importing the loaders fails.';
+  'You need React 18 or later. Styles come from Emotion, which your project has to provide.';
 
-export const LOADING_NOTE =
-  'Boolean. The loader shows while this is true. Always pass it: without it, nothing renders.';
+export const LOADING_NOTE = 'Boolean, true by default. Set it to false to render nothing.';
 
 export const COLOR_NOTE =
-  'Any CSS color. White by default, so set it when the background is light.';
+  'Any CSS color. By default, the loader matches the color of the text around it.';
 
 /** The code that renders one loader. */
 export const usage = (name: string, color: string) => `import { ${name} } from 'react-pure-loaders';
 
-<${name} loading color="${color}" />`;
+<${name} color="${color}" />`;

@@ -25,7 +25,10 @@ test('shows every loader, animated', () => {
   const tiles = within(screen.getByRole('list', { name: 'Loaders' })).getAllByRole('button');
   expect(tiles).toHaveLength(32);
   for (const tile of tiles) {
-    expect(tile.querySelector('.loader')?.childElementCount, tile.textContent ?? '').toBe(1);
+    expect(
+      tile.querySelector('.preview > div')?.childElementCount,
+      tile.textContent ?? '',
+    ).toBeGreaterThan(0);
   }
 });
 
@@ -40,7 +43,7 @@ test('a custom color is used in the code and kept between loaders', () => {
   render(<Gallery />);
   fireEvent.change(screen.getByLabelText('Color'), { target: { value: '#123abc' } });
   fireEvent.click(screen.getByRole('button', { name: 'SquareSpin' }));
-  expect(code()).toContain('<SquareSpin loading color="#123abc" />');
+  expect(code()).toContain('<SquareSpin color="#123abc" />');
 });
 
 test('copies the code', async () => {
@@ -52,11 +55,12 @@ test('copies the code', async () => {
   expect(writeText).toHaveBeenCalledWith(code());
 });
 
-test('starts paused on a visible frame when reduced motion is preferred', () => {
+test('a loader chosen while paused shows a visible frame', () => {
   reducedMotion = true;
   const animation = { currentTime: 0 };
   HTMLElement.prototype.getAnimations = () => [animation as unknown as Animation];
   render(<Gallery />);
   expect(screen.getByRole('button', { name: 'Play all' })).toBeTruthy();
+  fireEvent.click(screen.getByRole('button', { name: 'LineScale' }));
   expect(animation.currentTime).toBeGreaterThan(0);
 });

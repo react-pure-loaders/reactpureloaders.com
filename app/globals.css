@@ -166,10 +166,6 @@ nav {
   overflow: hidden;
 }
 
-.loader {
-  display: contents;
-}
-
 .stage {
   height: 12rem;
 }

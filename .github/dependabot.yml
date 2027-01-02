@@ -7,10 +7,6 @@ updates:
     groups:
       dependencies:
         patterns: ['*']
-    ignore:
-      # react-pure-loaders 3.x needs Emotion 10. Version 11 of this package is an empty stub.
-      - dependency-name: '@emotion/core'
-        update-types: ['version-update:semver-major']
   - package-ecosystem: github-actions
     directory: /
     schedule:

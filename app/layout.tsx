@@ -5,8 +5,9 @@ import './globals.css';
 
 const encodeSans = Encode_Sans({ subsets: ['latin'], axes: ['wdth'], variable: '--font-encode' });
 
-// The deploy workflow sets both from the repository's Pages settings.
-const origin = process.env.SITE_ORIGIN || 'http://localhost:3000';
+// The deploy workflow sets both from the repository's Pages settings. GitHub reports a custom domain
+// as http until it has its own certificate for it, but js.org always serves https.
+const origin = process.env.SITE_ORIGIN?.replace(/^http:/, 'https:') || 'http://localhost:3000';
 const home = `${process.env.BASE_PATH ?? ''}/`;
 
 const title = 'React Pure Loaders';

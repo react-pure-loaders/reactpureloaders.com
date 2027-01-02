@@ -1,0 +1,2 @@
+minimumReleaseAgeExclude:
+  - react-pure-loaders@4.0.0
