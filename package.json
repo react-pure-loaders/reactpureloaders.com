@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
-    "next": "^13.3.0",
+    "next": "^15.5.29",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-pure-loaders": "3.0.1"
